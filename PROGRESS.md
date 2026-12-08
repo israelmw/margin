@@ -36,6 +36,7 @@ Updated: 2026-12-08
 - Demo video: `artifacts/margin-demo.mp4` (89s, 1080p30, H.264 + AAC),
   validated with ffprobe. Thumbnail, SRT and narration script generated.
 - `SUBMISSION.md` contains the launch post, YouTube metadata and final report.
+- Vercel schedule `eve.daily-profit-audit` verified active (`0 6 * * *`).
 
 ## Remaining manual actions
 

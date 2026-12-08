@@ -109,6 +109,8 @@ credentials.
   execution, verification, scheduled review, and rejection.
 - Production golden path: proposal created, durable pause, approval, two
   mutations executed, read-after-write verification passed, follow-up scheduled.
+- Vercel schedule `eve.daily-profit-audit` verified active with cron
+  `0 6 * * *`.
 - Video validation: H.264, 1920×1080, 30fps, 89s, AAC audio, captions and
   thumbnail present.
 
