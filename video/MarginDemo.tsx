@@ -10,595 +10,642 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import { loadFont as loadGeist } from "@remotion/google-fonts/Geist";
+import { loadFont as loadGeistMono } from "@remotion/google-fonts/GeistMono";
 import timing from "./timing.json";
+
+const geist = loadGeist();
+const geistMono = loadGeistMono();
 
 const C = {
   ink: "#0b0c0a",
-  surface: "#111310",
-  line: "rgba(255,255,255,0.10)",
-  text: "#edeee8",
-  muted: "#9ba192",
-  faint: "#6b7064",
+  surface: "#121410",
+  surface2: "#181b16",
+  line: "rgba(255,255,255,0.14)",
+  text: "#f0f1ec",
+  muted: "#a4aa9b",
+  faint: "#737a6b",
   lime: "#b7f36b",
-  danger: "#f87171",
-  warn: "#fbbf24",
-  info: "#7dd3fc",
+  danger: "#ff7a70",
 };
 
-const font = "'Helvetica Neue', Helvetica, Arial, sans-serif";
+const font = geist.fontFamily;
+const mono = geistMono.fontFamily;
 
-const panel: React.CSSProperties = {
-  background: "rgba(11,12,10,0.97)",
-  border: `1px solid ${C.line}`,
-  borderRadius: 20,
-  padding: 30,
-  boxShadow: "0 24px 80px rgba(0,0,0,0.45)",
+type SceneTiming = (typeof timing.scenes)[number];
+
+const sceneById = (id: string) => {
+  const scene = timing.scenes.find((item) => item.id === id);
+  if (!scene) throw new Error(`Missing scene ${id}`);
+  return scene;
 };
+
+function Fade({ children, frames = 5 }: { children: React.ReactNode; frames?: number }) {
+  const frame = useCurrentFrame();
+  const opacity = interpolate(frame, [0, frames], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  return <AbsoluteFill style={{ opacity }}>{children}</AbsoluteFill>;
+}
+
+function TopBar({
+  title,
+  right,
+  accent,
+}: {
+  title: string;
+  right?: string;
+  accent?: boolean;
+}) {
+  return (
+    <div
+      style={{
+        height: 84,
+        flexShrink: 0,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        padding: "0 56px",
+        borderBottom: `1px solid ${C.line}`,
+        background: C.ink,
+        fontFamily: font,
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <div style={{ width: 22, height: 22, borderRadius: 6, background: C.lime }} />
+          <span style={{ fontSize: 30, fontWeight: 600, letterSpacing: -0.6 }}>margin.</span>
+        </div>
+        <span style={{ fontSize: 27, color: C.text, letterSpacing: -0.3 }}>{title}</span>
+      </div>
+      {right ? (
+        <span
+          style={{
+            fontSize: 23,
+            color: accent ? C.lime : C.muted,
+            fontFamily: right.includes("$") || right.includes("hash") ? mono : font,
+          }}
+        >
+          {right}
+        </span>
+      ) : null}
+    </div>
+  );
+}
 
 function Caption({ text }: { text: string }) {
   return (
     <div
       style={{
-        position: "absolute",
-        bottom: 54,
-        left: 0,
-        right: 0,
+        height: 128,
+        flexShrink: 0,
         display: "flex",
+        alignItems: "center",
         justifyContent: "center",
-        padding: "0 140px",
+        padding: "0 150px",
+        borderTop: `1px solid ${C.line}`,
+        background: C.ink,
       }}
     >
-      <div
+      <p
         style={{
-          background: "rgba(0,0,0,0.66)",
-          border: `1px solid ${C.line}`,
-          borderRadius: 12,
-          padding: "14px 26px",
-          color: C.text,
-          fontSize: 30,
-          lineHeight: 1.35,
-          textAlign: "center",
+          margin: 0,
           maxWidth: 1500,
+          textAlign: "center",
           fontFamily: font,
+          fontSize: 33,
+          lineHeight: 1.4,
+          color: C.text,
+          letterSpacing: -0.2,
         }}
       >
         {text}
-      </div>
+      </p>
     </div>
   );
 }
 
-function Brand({ size = 56 }: { size?: number }) {
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-      <div
-        style={{
-          width: size,
-          height: size,
-          borderRadius: size * 0.24,
-          background: C.lime,
-          color: C.ink,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: size * 0.62,
-          fontWeight: 800,
-          fontFamily: font,
-        }}
-      >
-        m
-      </div>
-      <div style={{ color: C.text, fontSize: size * 0.55, fontWeight: 600, fontFamily: font }}>margin</div>
-    </div>
-  );
-}
-
-function Scene1() {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const first = spring({ frame, fps, config: { damping: 200 } });
-  const second = spring({ frame: frame - 18, fps, config: { damping: 200 } });
-  return (
-    <AbsoluteFill style={{ background: C.ink, fontFamily: font }}>
-      <AbsoluteFill
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-        }}
-      />
-      <div style={{ position: "absolute", top: 90, left: 110 }}>
-        <Brand />
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          padding: "0 120px",
-        }}
-      >
-        <div
-          style={{
-            opacity: first,
-            transform: "translateY(0px)",
-            color: C.text,
-            fontSize: 88,
-            fontWeight: 600,
-            letterSpacing: "-0.03em",
-            lineHeight: 1.08,
-          }}
-        >
-          Your sales are growing.
-        </div>
-        <div
-          style={{
-            opacity: second,
-            color: C.muted,
-            fontSize: 88,
-            fontWeight: 600,
-            letterSpacing: "-0.03em",
-            lineHeight: 1.08,
-            marginTop: 12,
-          }}
-        >
-          Are your profits?
-        </div>
-      </div>
-    </AbsoluteFill>
-  );
-}
-
-function VideoScene({
-  clip,
-  children,
-}: {
-  clip: string;
-  children?: React.ReactNode;
-}) {
-  return (
-    <AbsoluteFill style={{ background: C.ink }}>
-      <OffthreadVideo
-        src={staticFile(`clips/${clip}.mp4`)}
-        muted
-        style={{ width: "100%", height: "100%", objectFit: "cover" }}
-      />
-      <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(11,12,10,0.86) 0%, rgba(11,12,10,0.35) 48%, rgba(11,12,10,0.10) 100%)" }} />
-      {children}
-    </AbsoluteFill>
-  );
-}
-
-function MetricCard({
-  label,
-  value,
-  sub,
-  tone = C.text,
-  strike = false,
-}: {
-  label: string;
-  value: string;
-  sub?: string;
-  tone?: string;
-  strike?: boolean;
-}) {
+function ContextStrip({ children }: { children: React.ReactNode }) {
   return (
     <div
       style={{
-        border: `1px solid ${C.line}`,
-        background: "rgba(17,19,16,0.92)",
-        borderRadius: 16,
-        padding: "22px 26px",
-        minWidth: 240,
+        minHeight: 86,
+        flexShrink: 0,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 42,
+        padding: "0 56px",
+        borderTop: `1px solid ${C.line}`,
+        background: C.surface,
+        fontFamily: mono,
+        fontSize: 27,
+        color: C.text,
       }}
     >
-      <div style={{ color: C.faint, fontSize: 20, textTransform: "uppercase", letterSpacing: 2 }}>{label}</div>
-      <div
-        style={{
-          color: tone,
-          fontSize: 54,
-          fontWeight: 600,
-          marginTop: 8,
-          textDecoration: strike ? "line-through" : "none",
-        }}
-      >
-        {value}
-      </div>
-      {sub ? <div style={{ color: C.muted, fontSize: 22, marginTop: 8 }}>{sub}</div> : null}
+      {children}
     </div>
   );
 }
 
-function Scene2() {
+function Clip({ src, style }: { src: string; style?: React.CSSProperties }) {
   return (
-    <VideoScene clip="dashboard">
-      <div
-        style={{
-          position: "absolute",
-          top: 100,
-          left: 110,
-          display: "flex",
-          flexDirection: "column",
-          gap: 20,
-          ...panel,
-        }}
-      >
-        <div style={{ color: C.lime, fontSize: 22, letterSpacing: 3, textTransform: "uppercase" }}>
-          Northstar Supply · Live product
-        </div>
-        <div style={{ color: C.text, fontSize: 52, fontWeight: 600, maxWidth: 760, lineHeight: 1.1 }}>
-          Summit Insulated Bottle — 25 oz
-        </div>
-        <div style={{ display: "flex", gap: 18, marginTop: 12 }}>
-          <MetricCard label="Selling price" value="$25.00" />
-          <MetricCard label="Reported cost" value="$10.00" tone={C.muted} />
-          <MetricCard label="Apparent gross margin" value="60.0%" tone={C.muted} strike />
-        </div>
-      </div>
-    </VideoScene>
+    <OffthreadVideo
+      muted
+      src={staticFile(src)}
+      style={{ width: "100%", height: "100%", objectFit: "cover", ...style }}
+    />
   );
 }
 
-function Scene3() {
-  const frame = useCurrentFrame();
-  const tools = [
-    ["extractInvoiceData", "1 line · 100 units · totals validated"],
-    ["reconcileInvoice", "Matched PO-2401 · no overcharge"],
-    ["calculateLandedCost", "$1,300 landed total → $13.00 / unit"],
-    ["calculateContributionMargin", "$1.00 contribution · 4.0%"],
-  ];
-  const active = Math.min(tools.length - 1, Math.floor(frame / 75));
+function SceneShell({
+  scene,
+  title,
+  right,
+  accent,
+  children,
+  context,
+}: {
+  scene: SceneTiming;
+  title: string;
+  right?: string;
+  accent?: boolean;
+  children: React.ReactNode;
+  context?: React.ReactNode;
+}) {
   return (
-    <VideoScene clip="investigation">
-      <div style={{ position: "absolute", top: 150, left: 110, width: 720, ...panel }}>
-        <div style={{ color: C.lime, fontSize: 22, letterSpacing: 3, textTransform: "uppercase" }}>
-          Eve-powered investigation
-        </div>
-        <div style={{ color: C.text, fontSize: 50, fontWeight: 600, marginTop: 14, lineHeight: 1.12 }}>
-          Invoice received. Margin goes to work.
-        </div>
-        <div style={{ marginTop: 30, display: "flex", flexDirection: "column", gap: 12 }}>
-          {tools.map(([name, detail], index) => (
-            <div
-              key={name}
-              style={{
-                border: `1px solid ${index <= active ? "rgba(183,243,107,0.35)" : C.line}`,
-                background: index <= active ? "rgba(183,243,107,0.07)" : "rgba(17,19,16,0.85)",
-                borderRadius: 12,
-                padding: "16px 20px",
-                opacity: index <= active ? 1 : 0.45,
-              }}
-            >
-              <div style={{ color: C.text, fontSize: 25, fontFamily: "monospace" }}>{name}</div>
-              <div style={{ color: C.muted, fontSize: 21, marginTop: 4 }}>{detail}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </VideoScene>
-  );
-}
-
-function Scene4() {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const reveal = spring({ frame, fps, config: { damping: 200 } });
-  const margin = interpolate(frame, [20, 90], [60, 4], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const rows = [
-    ["Selling price", "$25.00", C.text],
-    ["Landed acquisition cost", "−$13.00", C.muted],
-    ["Shipping + advertising + returns", "−$10.00", C.muted],
-    ["Payment fee (4%)", "−$1.00", C.muted],
-  ];
-  return (
-    <AbsoluteFill style={{ background: C.ink, fontFamily: font, padding: "90px 110px" }}>
-      <div style={{ color: C.lime, fontSize: 22, letterSpacing: 3, textTransform: "uppercase" }}>
-        The $25 product that makes $1
-      </div>
-      <div style={{ display: "flex", gap: 70, marginTop: 44, alignItems: "stretch" }}>
-        <div
-          style={{
-            flex: 1,
-            border: `1px solid ${C.line}`,
-            background: C.surface,
-            borderRadius: 18,
-            padding: 34,
-          }}
-        >
-          <div style={{ color: C.text, fontSize: 30, fontWeight: 600 }}>Real unit economics</div>
-          <div style={{ marginTop: 22 }}>
-            {rows.map(([label, value, color]) => (
-              <div
-                key={label}
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  borderBottom: `1px solid ${C.line}`,
-                  padding: "16px 0",
-                  color,
-                  fontSize: 27,
-                }}
-              >
-                <span>{label}</span>
-                <span style={{ fontFamily: "monospace" }}>{value}</span>
-              </div>
-            ))}
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                padding: "20px 0 0",
-                color: C.lime,
-                fontSize: 32,
-                fontWeight: 600,
-              }}
-            >
-              <span>Contribution profit</span>
-              <span style={{ fontFamily: "monospace" }}>$1.00</span>
-            </div>
-          </div>
-        </div>
-        <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", gap: 26 }}>
-          <div style={{ color: C.muted, fontSize: 26 }}>Reported gross margin</div>
-          <div style={{ color: C.faint, fontSize: 84, fontWeight: 600, textDecoration: "line-through" }}>60.0%</div>
-          <div style={{ color: C.text, fontSize: 26, marginTop: 10 }}>Actual contribution margin</div>
-          <div style={{ color: C.lime, fontSize: 120, fontWeight: 700, letterSpacing: "-0.04em", opacity: reveal }}>
-            {margin.toFixed(1)}%
-          </div>
-          <div style={{ color: C.faint, fontSize: 21, maxWidth: 560 }}>
-            Estimated. Advertising and expected returns are estimates, not accounting facts.
-          </div>
-        </div>
-      </div>
+    <AbsoluteFill style={{ background: C.ink, flexDirection: "column" }}>
+      <TopBar title={title} right={right} accent={accent} />
+      <div style={{ flex: 1, minHeight: 0, position: "relative", overflow: "hidden" }}>{children}</div>
+      {context ? <ContextStrip>{context}</ContextStrip> : null}
+      <Caption text={scene.text} />
     </AbsoluteFill>
   );
 }
 
-function Scene5() {
+function WorkScene({ scene }: { scene: SceneTiming }) {
   return (
-    <VideoScene clip="approval">
-      <div style={{ position: "absolute", top: 150, left: 110, width: 760, ...panel }}>
-        <div style={{ color: C.warn, fontSize: 22, letterSpacing: 3, textTransform: "uppercase" }}>
-          Durable human approval
-        </div>
-        <div style={{ color: C.text, fontSize: 50, fontWeight: 600, marginTop: 14, lineHeight: 1.12 }}>
-          Exact changes. Explicit authorization.
-        </div>
-        <div
-          style={{
-            marginTop: 28,
-            border: `1px solid rgba(251,191,36,0.35)`,
-            background: "rgba(17,19,16,0.94)",
-            borderRadius: 16,
-            padding: 26,
-          }}
-        >
-          {[
-            ["Operational cost", "$10.00", "$13.00"],
-            ["Selling price", "$25.00", "$30.27"],
-          ].map(([label, before, after]) => (
-            <div
-              key={label}
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                padding: "12px 0",
-                borderBottom: `1px solid ${C.line}`,
-                fontSize: 27,
-              }}
-            >
-              <span style={{ color: C.muted }}>{label}</span>
-              <span style={{ fontFamily: "monospace" }}>
-                <span style={{ color: C.faint, textDecoration: "line-through", marginRight: 18 }}>{before}</span>
-                <span style={{ color: C.lime }}>{after}</span>
-              </span>
-            </div>
-          ))}
-          <div style={{ color: C.faint, fontSize: 20, marginTop: 18 }}>
-            Payload-hash bound · expires · cannot approve its own action
-          </div>
-        </div>
-        <div
-          style={{
-            marginTop: 18,
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 10,
-            border: `1px solid ${C.line}`,
-            borderRadius: 999,
-            padding: "10px 18px",
-            color: C.muted,
-            fontSize: 21,
-            background: "rgba(17,19,16,0.9)",
-          }}
-        >
-          Browser reloaded — the workflow is still waiting
-        </div>
-      </div>
-    </VideoScene>
+    <SceneShell scene={scene} title="You did the work.">
+      <Fade>
+        <Clip src="broll/broll-warehouse.mp4" />
+      </Fade>
+    </SceneShell>
   );
 }
 
-function Scene6() {
+function IllusionScene({ scene }: { scene: SceneTiming }) {
   const frame = useCurrentFrame();
-  const checks = [
-    "Cost updated through the reference ERP",
-    "Price updated through the demo storefront",
-    "Read-after-write verification passed",
-    "Audit record written",
-  ];
-  const active = Math.min(checks.length, Math.floor(frame / 55) + 1);
+  const cut = Math.floor(scene.durationInFrames * 0.46);
   return (
-    <VideoScene clip="execution">
-      <div style={{ position: "absolute", top: 150, left: 110, width: 760, ...panel }}>
-        <div style={{ color: C.lime, fontSize: 22, letterSpacing: 3, textTransform: "uppercase" }}>
-          Approved · executed · verified
-        </div>
-        <div style={{ color: C.text, fontSize: 50, fontWeight: 600, marginTop: 14, lineHeight: 1.12 }}>
-          The durable workflow resumes.
-        </div>
-        <div style={{ marginTop: 30, display: "flex", flexDirection: "column", gap: 14 }}>
-          {checks.map((check, index) => (
-            <div
-              key={check}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 16,
-                opacity: index < active ? 1 : 0.3,
-                color: C.text,
-                fontSize: 28,
-              }}
-            >
-              <div
-                style={{
-                  width: 34,
-                  height: 34,
-                  borderRadius: 999,
-                  background: index < active ? C.lime : "transparent",
-                  border: `1px solid ${index < active ? C.lime : C.line}`,
-                  color: C.ink,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 22,
-                  fontWeight: 800,
-                }}
-              >
-                {index < active ? "✓" : ""}
-              </div>
-              {check}
-            </div>
-          ))}
-        </div>
-      </div>
-    </VideoScene>
+    <SceneShell
+      scene={scene}
+      title="The dashboard says +$15.00 profit"
+      right="60.0% reported gross margin"
+    >
+      {frame < cut ? (
+        <Fade>
+          <Clip src="broll/broll-bottle.mp4" />
+        </Fade>
+      ) : (
+        <Clip src="clips/product.mp4" />
+      )}
+    </SceneShell>
   );
 }
 
-function Scene7() {
+function LeakScene({ scene }: { scene: SceneTiming }) {
   const frame = useCurrentFrame();
-  const steps = ["Commerce events", "Eve agents", "Financial tools", "Approval", "Execution", "Verification"];
-  const active = Math.min(steps.length - 1, Math.floor(frame / 45));
+  const cut = Math.floor(scene.durationInFrames * 0.5);
   return (
-    <VideoScene clip="schedule">
-      <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "70px 110px 150px" }}>
-        <div style={{ ...panel, maxWidth: 1050 }}>
-          <div style={{ color: C.lime, fontSize: 22, letterSpacing: 3, textTransform: "uppercase" }}>
-            Continuous profit protection
-          </div>
-          <div style={{ color: C.text, fontSize: 50, fontWeight: 600, marginTop: 14 }}>
-            A follow-up review is scheduled. The work continues.
-          </div>
-        </div>
+    <SceneShell scene={scene} title="Freight. Customs. Local delivery." right="INV-2401">
+      {frame < cut ? (
+        <Fade>
+          <Clip src="broll/broll-documents.mp4" />
+        </Fade>
+      ) : (
+        <Clip src="clips/inbox.mp4" />
+      )}
+    </SceneShell>
+  );
+}
+
+const STAGES = ["Extract", "Match", "Reconcile", "Calculate"];
+
+function InvestigationScene({ scene }: { scene: SceneTiming }) {
+  const frame = useCurrentFrame();
+  const active = Math.min(STAGES.length - 1, Math.floor((frame / scene.durationInFrames) * 4));
+  return (
+    <SceneShell scene={scene} title="Margin investigates" right="eve durable session" accent>
+      <AbsoluteFill style={{ flexDirection: "column" }}>
         <div
           style={{
+            height: 64,
+            flexShrink: 0,
             display: "flex",
             alignItems: "center",
-            gap: 12,
-            border: `1px solid ${C.line}`,
-            background: "rgba(11,12,10,0.9)",
-            borderRadius: 18,
-            padding: "26px 30px",
+            justifyContent: "center",
+            gap: 22,
+            background: C.surface,
+            borderBottom: `1px solid ${C.line}`,
+            fontFamily: font,
+            fontSize: 23,
           }}
         >
-          {steps.map((step, index) => (
-            <React.Fragment key={step}>
-              <div
+          {STAGES.map((stage, index) => (
+            <React.Fragment key={stage}>
+              <span
                 style={{
-                  color: index <= active ? C.lime : C.muted,
-                  fontSize: 23,
-                  fontWeight: index <= active ? 600 : 400,
-                  whiteSpace: "nowrap",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  color: index <= active ? C.text : C.faint,
                 }}
               >
-                {step}
-              </div>
-              {index < steps.length - 1 ? <div style={{ color: C.faint, fontSize: 22 }}>→</div> : null}
+                <span
+                  style={{
+                    width: 9,
+                    height: 9,
+                    borderRadius: 99,
+                    background: index <= active ? C.lime : C.faint,
+                  }}
+                />
+                {stage}
+              </span>
+              {index < STAGES.length - 1 ? <span style={{ color: C.faint }}>→</span> : null}
             </React.Fragment>
           ))}
         </div>
-      </div>
-    </VideoScene>
+        <div style={{ flex: 1, minHeight: 0 }}>
+          <Clip
+            src="clips/investigation.mp4"
+            style={{ transform: "scale(1.12)", transformOrigin: "55% 45%" }}
+          />
+        </div>
+      </AbsoluteFill>
+    </SceneShell>
   );
 }
 
-function Scene8() {
+function MoneyRow({
+  label,
+  value,
+  width,
+  color,
+  delay,
+  strong,
+}: {
+  label: string;
+  value: string;
+  width: number;
+  color: string;
+  delay: number;
+  strong?: boolean;
+}) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const reveal = spring({ frame, fps, config: { damping: 200 } });
+  const enter = spring({ frame: frame - delay, fps, config: { damping: 200 } });
   return (
-    <AbsoluteFill style={{ background: C.ink, fontFamily: font }}>
-      <AbsoluteFill
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
-          backgroundSize: "56px 56px",
-        }}
-      />
+    <div style={{ opacity: enter, transform: `translateY(${(1 - enter) * 16}px)` }}>
       <div
         style={{
-          position: "absolute",
-          inset: 0,
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "baseline",
+          fontFamily: font,
+          fontSize: strong ? 34 : 28,
+          color: strong ? C.text : C.muted,
+          marginBottom: 10,
+        }}
+      >
+        <span>{label}</span>
+        <span style={{ fontFamily: mono, color, fontSize: strong ? 46 : 32 }}>{value}</span>
+      </div>
+      <div style={{ height: strong ? 18 : 10, borderRadius: 4, background: C.surface2 }}>
+        <div
+          style={{
+            width: `${width}%`,
+            height: "100%",
+            borderRadius: 4,
+            background: color,
+            transform: `scaleX(${enter})`,
+            transformOrigin: "left",
+          }}
+        />
+      </div>
+    </div>
+  );
+}
+
+function TruthScene({ scene }: { scene: SceneTiming }) {
+  const frame = useCurrentFrame();
+  const showContribution = frame > 70;
+  return (
+    <SceneShell scene={scene} title="The truth" right="NS-BTL-025">
+      <AbsoluteFill
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "0 110px",
+          gap: 90,
+        }}
+      >
+        <div style={{ width: 900, display: "flex", flexDirection: "column", gap: 28 }}>
+          <MoneyRow label="Selling price" value="$25.00" width={100} color={C.text} delay={0} />
+          <MoneyRow label="Landed cost" value="−$13.00" width={52} color={C.muted} delay={14} />
+          <MoneyRow
+            label="Shipping, fees, ads, returns"
+            value="−$11.00"
+            width={44}
+            color={C.muted}
+            delay={28}
+          />
+          <MoneyRow
+            label="Contribution profit"
+            value="$1.00"
+            width={4}
+            color={C.lime}
+            delay={44}
+            strong
+          />
+        </div>
+        <div style={{ width: 560, textAlign: "right", fontFamily: font }}>
+          <div style={{ position: "relative", height: 150 }}>
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                opacity: showContribution ? 0 : 1,
+                fontSize: 92,
+                fontWeight: 600,
+                letterSpacing: -3,
+                color: C.muted,
+              }}
+            >
+              60.0%
+            </div>
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                opacity: showContribution ? 1 : 0,
+                fontSize: 112,
+                fontWeight: 600,
+                letterSpacing: -4,
+                color: C.lime,
+              }}
+            >
+              4.0%
+            </div>
+          </div>
+          <p style={{ margin: "8px 0 0", fontSize: 28, color: C.muted }}>
+            {showContribution ? "contribution margin" : "reported gross margin"}
+          </p>
+          <div
+            style={{
+              marginTop: 42,
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 12,
+              padding: "12px 18px",
+              border: `1px solid ${C.line}`,
+              borderRadius: 8,
+              fontSize: 25,
+              color: C.danger,
+              opacity: frame > 105 ? 1 : 0,
+            }}
+          >
+            14 more products affected
+          </div>
+        </div>
+      </AbsoluteFill>
+    </SceneShell>
+  );
+}
+
+function DecisionScene({ scene }: { scene: SceneTiming }) {
+  return (
+    <SceneShell
+      scene={scene}
+      title="Nothing changes without you."
+      right="Approval required"
+      context={
+        <>
+          <span>
+            Cost <span style={{ color: C.muted }}>$10.00</span> → <span style={{ color: C.lime }}>$13.00</span>
+          </span>
+          <span>
+            Price <span style={{ color: C.muted }}>$25.00</span> → <span style={{ color: C.lime }}>$30.27</span>
+          </span>
+        </>
+      }
+    >
+      <Clip
+        src="clips/decision.mp4"
+        style={{ transform: "scale(1.08)", transformOrigin: "50% 48%" }}
+      />
+    </SceneShell>
+  );
+}
+
+function DurableScene({ scene }: { scene: SceneTiming }) {
+  return (
+    <SceneShell
+      scene={scene}
+      title="Reloaded. Still here."
+      right="Durable approval"
+      accent
+      context={
+        <>
+          <span style={{ color: C.lime }}>✓ Approval survived the reload</span>
+          <span style={{ color: C.muted, fontSize: 22 }}>payload 0ffca9ec…f8e2</span>
+        </>
+      }
+    >
+      <Clip
+        src="clips/durable.mp4"
+        style={{ transform: "scale(1.08)", transformOrigin: "50% 48%" }}
+      />
+    </SceneShell>
+  );
+}
+
+function ExecutionScene({ scene }: { scene: SceneTiming }) {
+  const frame = useCurrentFrame();
+  const cut = Math.floor(scene.durationInFrames * 0.64);
+  return (
+    <SceneShell
+      scene={scene}
+      title="Approve. Execute. Verify."
+      right="Read-after-write"
+      accent
+      context={
+        <>
+          <span style={{ color: C.lime }}>✓ Cost updated</span>
+          <span style={{ color: C.lime }}>✓ Price updated</span>
+          <span style={{ color: C.lime }}>✓ Verified</span>
+          <span>$30.27</span>
+        </>
+      }
+    >
+      {frame < cut ? (
+        <Clip
+          src="clips/execution.mp4"
+          style={{ transform: "scale(1.08)", transformOrigin: "50% 48%" }}
+        />
+      ) : (
+        <Clip src="clips/verified.mp4" style={{ transform: "scale(1.1)", transformOrigin: "50% 40%" }} />
+      )}
+    </SceneShell>
+  );
+}
+
+const ARCHITECTURE = [
+  "Commerce events",
+  "Eve agents",
+  "Financial tools",
+  "Approval",
+  "Execution",
+  "Verification",
+];
+
+function ReliefScene({ scene }: { scene: SceneTiming }) {
+  const frame = useCurrentFrame();
+  const cut = Math.floor(scene.durationInFrames * 0.5);
+  return (
+    <SceneShell scene={scene} title="The numbers hold." right="Follow-up scheduled" accent>
+      {frame < cut ? (
+        <Clip
+          src="clips/schedule.mp4"
+          style={{ transform: "scale(1.1)", transformOrigin: "55% 45%" }}
+        />
+      ) : (
+        <AbsoluteFill
+          style={{
+            alignItems: "center",
+            justifyContent: "center",
+            background: C.ink,
+            padding: "0 80px",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 18, fontFamily: font }}>
+            {ARCHITECTURE.map((node, index) => {
+              const appear = interpolate(
+                frame - cut,
+                [index * 7, index * 7 + 12],
+                [0, 1],
+                { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+              );
+              return (
+                <React.Fragment key={node}>
+                  <div
+                    style={{
+                      opacity: appear,
+                      transform: `translateY(${(1 - appear) * 10}px)`,
+                      padding: "18px 20px",
+                      border: `1px solid ${index === 5 ? C.lime : C.line}`,
+                      borderRadius: 10,
+                      background: C.surface,
+                      color: index === 5 ? C.lime : C.text,
+                      fontSize: 24,
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {node}
+                  </div>
+                  {index < ARCHITECTURE.length - 1 ? (
+                    <span style={{ color: C.faint, fontSize: 26, opacity: appear }}>→</span>
+                  ) : null}
+                </React.Fragment>
+              );
+            })}
+          </div>
+        </AbsoluteFill>
+      )}
+    </SceneShell>
+  );
+}
+
+function CloseScene({ scene }: { scene: SceneTiming }) {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const enter = spring({ frame, fps, config: { damping: 200 } });
+  return (
+    <AbsoluteFill
+      style={{
+        background: C.ink,
+        flexDirection: "column",
+        fontFamily: font,
+      }}
+    >
+      <div
+        style={{
+          flex: 1,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          gap: 26,
-          opacity: reveal,
+          opacity: enter,
+          transform: `translateY(${(1 - enter) * 14}px)`,
         }}
       >
-        <Brand size={84} />
-        <div style={{ color: C.text, fontSize: 46, fontWeight: 500, marginTop: 12 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+          <div style={{ width: 54, height: 54, borderRadius: 14, background: C.lime }} />
+          <span style={{ fontSize: 108, fontWeight: 600, letterSpacing: -4 }}>margin.</span>
+        </div>
+        <p style={{ margin: "26px 0 0", fontSize: 36, color: C.text }}>
           The autonomous profit engineer.
-        </div>
-        <div style={{ color: C.muted, fontSize: 28 }}>Shopify-first. ERP-agnostic. Built with eve.</div>
-        <div style={{ display: "flex", gap: 18, marginTop: 26 }}>
-          <div
-            style={{
-              border: `1px solid ${C.line}`,
-              borderRadius: 999,
-              padding: "14px 26px",
-              color: C.lime,
-              fontSize: 25,
-              background: C.surface,
-            }}
-          >
-            margin-patmosio.vercel.app
-          </div>
-          <div
-            style={{
-              border: `1px solid ${C.line}`,
-              borderRadius: 999,
-              padding: "14px 26px",
-              color: C.text,
-              fontSize: 25,
-              background: C.surface,
-            }}
-          >
-            github.com/israelmw/margin
-          </div>
-        </div>
-        <div style={{ color: C.faint, fontSize: 22, marginTop: 22 }}>
+        </p>
+        <p style={{ margin: "14px 0 0", fontSize: 27, color: C.muted }}>
           Know what every product really costs. Protect every dollar of profit.
+        </p>
+        <div
+          style={{
+            marginTop: 48,
+            display: "flex",
+            gap: 34,
+            fontFamily: mono,
+            fontSize: 25,
+            color: C.lime,
+          }}
+        >
+          <span>margin.patmos.io</span>
+          <span style={{ color: C.faint }}>·</span>
+          <span>github.com/israelmw/margin</span>
         </div>
       </div>
+      <Caption text={scene.text} />
     </AbsoluteFill>
   );
 }
 
-const SCENE_COMPONENTS: Record<string, React.FC> = {
-  opening: Scene1,
-  "apparent-profit": Scene2,
-  investigation: Scene3,
-  "real-cost": Scene4,
-  approval: Scene5,
-  execution: Scene6,
-  continuous: Scene7,
-  closing: Scene8,
-};
+function SceneSwitch({ scene }: { scene: SceneTiming }) {
+  switch (scene.id) {
+    case "work":
+      return <WorkScene scene={scene} />;
+    case "illusion":
+      return <IllusionScene scene={scene} />;
+    case "leak":
+      return <LeakScene scene={scene} />;
+    case "investigation":
+      return <InvestigationScene scene={scene} />;
+    case "truth":
+      return <TruthScene scene={scene} />;
+    case "decision":
+      return <DecisionScene scene={scene} />;
+    case "durable-wait":
+      return <DurableScene scene={scene} />;
+    case "execution":
+      return <ExecutionScene scene={scene} />;
+    case "relief":
+      return <ReliefScene scene={scene} />;
+    case "close":
+      return <CloseScene scene={scene} />;
+    default:
+      return null;
+  }
+}
 
 export function MarginDemo() {
   let cursor = 0;
@@ -607,12 +654,10 @@ export function MarginDemo() {
       {timing.scenes.map((scene) => {
         const from = cursor;
         cursor += scene.durationInFrames;
-        const Component = SCENE_COMPONENTS[scene.id];
         return (
           <Sequence key={scene.id} from={from} durationInFrames={scene.durationInFrames}>
+            <SceneSwitch scene={scene} />
             <Audio src={staticFile(scene.audio)} />
-            <Component />
-            <Caption text={scene.text} />
           </Sequence>
         );
       })}

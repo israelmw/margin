@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useEveAgent } from "eve/react";
 import { Check, Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,7 @@ export function ApprovalActions({
   sessionId: string | null;
 }) {
   const [loading, setLoading] = useState<"approve" | "reject" | null>(null);
+  const [queuedDecision, setQueuedDecision] = useState<"approve" | "reject" | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const agent = useEveAgent({
     initialSession: sessionId ? { sessionId, streamIndex: 0 } : undefined,
@@ -37,6 +38,32 @@ export function ApprovalActions({
     return null;
   }, [agent.messages, proposalId]);
 
+  useEffect(() => {
+    if (!queuedDecision || !pending) return;
+    const option = optionFor(pending.request.options, queuedDecision);
+    if (!option) return;
+    let cancelled = false;
+    agent
+      .respond([{ interactionId: pending.interactionId, optionId: option.id }])
+      .then(() => {
+        if (cancelled) return;
+        setMessage(
+          queuedDecision === "approve"
+            ? "Approved. The durable workflow is resuming."
+            : "Rejected. The durable workflow will stop.",
+        );
+        setQueuedDecision(null);
+      })
+      .catch((error) => {
+        if (cancelled) return;
+        setMessage(error instanceof Error ? error.message : "Could not resume the workflow");
+        setQueuedDecision(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [agent, pending, queuedDecision]);
+
   async function decide(decision: "approve" | "reject") {
     setLoading(decision);
     setMessage(null);
@@ -51,10 +78,11 @@ export function ApprovalActions({
         throw new Error(body.error ?? "Decision failed");
       }
       if (!pending) {
+        setQueuedDecision(decision);
         setMessage(
           decision === "approve"
-            ? "Decision recorded. The agent has not reached the approval step yet; keep this page open and it will resume when ready."
-            : "Rejection recorded.",
+            ? "Decision recorded. Keep this page open; the workflow will resume as soon as the approval step reconnects."
+            : "Rejection recorded. Keep this page open while the workflow stops.",
         );
         return;
       }

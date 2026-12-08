@@ -107,8 +107,8 @@ export default function LandingPage() {
               <span className="text-muted">Are your profits?</span>
             </h1>
             <p className="mt-6 max-w-2xl text-balance text-base leading-relaxed text-muted md:text-lg">
-              Margin is an autonomous profit engineer that connects your commerce platforms,
-              reconciles your real costs, and protects your margins.
+              You work too hard to lose money on every sale. Margin connects your commerce
+              platforms, finds the costs eating your profit, and fixes them with your approval.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button size="lg" asChild>

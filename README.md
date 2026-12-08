@@ -12,7 +12,7 @@ schedules a follow-up review.
 It is not an ERP replacement, a financial dashboard, or a chatbot. It is an
 autonomous agent with a real job.
 
-- **Live demo:** https://margin-patmosio.vercel.app
+- **Live demo:** https://margin.patmos.io
 - **Demo video:** see `artifacts/margin-demo.mp4` and `SUBMISSION.md`
 - **Repository:** https://github.com/israelmw/margin
 

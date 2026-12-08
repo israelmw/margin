@@ -31,6 +31,7 @@
     "@radix-ui/react-slot": "^1.5.3",
     "@remotion/bundler": "^4.0.549",
     "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
     "@remotion/renderer": "^4.0.549",
     "@vercel/blob": "^2.9.0",
     "@vercel/connect": "2.9.2",

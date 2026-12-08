@@ -31,10 +31,17 @@ Updated: 2026-12-08
 
 ## Deployment and submission
 
-- Production: https://margin-patmosio.vercel.app (public, verified).
+- Production: https://margin.patmos.io (public, verified).
 - GitHub: https://github.com/israelmw/margin (public).
-- Demo video: `artifacts/margin-demo.mp4` (89s, 1080p30, H.264 + AAC),
+- Demo video: `artifacts/margin-demo.mp4` (94.5s, 1080p30, H.264 + AAC),
   validated with ffprobe. Thumbnail, SRT and narration script generated.
+  - Story: a merchant does everything right and still loses money. Cinematic
+    B-roll carries the emotion; real production UI proves the investigation,
+    durable approval, execution and verification.
+  - Narration: ElevenLabs v4 (Rachel) via Vercel AI Gateway.
+  - Original cinematic B-roll: Google Veo 3.1 via Vercel AI Gateway.
+  - Approval actions now queue the decision until the durable interaction
+    reconnects, fixing a race found during recording.
 - `SUBMISSION.md` contains the launch post, YouTube metadata and final report.
 - Vercel schedule `eve.daily-profit-audit` verified active (`0 6 * * *`).
 

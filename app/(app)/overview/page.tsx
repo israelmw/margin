@@ -18,7 +18,7 @@ export default async function OverviewPage() {
     <div className="space-y-6">
       <PageHeader
         title="Overview"
-        description="Realized sales performance and estimated profit at risk across your commerce stack."
+        description="The money you made, the money you kept, and the profit still leaking out of your business."
         actions={
           <Badge variant="outline">
             <span className="h-1.5 w-1.5 rounded-full bg-lime" />
@@ -55,7 +55,7 @@ export default async function OverviewPage() {
         </Card>
         <Card className="p-4">
           <Stat
-            label="Profit at risk"
+            label="Profit leaking"
             value={formatMoney(data.profitAtRiskMinor)}
             sub="Open findings · projected"
             tone="danger"

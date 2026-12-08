@@ -2,9 +2,9 @@
 
 ## Verified links
 
-- Live demo: https://margin-patmosio.vercel.app
+- Live demo: https://margin.patmos.io
 - GitHub: https://github.com/israelmw/margin
-- Eve health: https://margin-patmosio.vercel.app/eve/v1/health
+- Eve health: https://margin.patmos.io/eve/v1/health
 - Demo video (local render): `artifacts/margin-demo.mp4`
 - Thumbnail: `artifacts/margin-thumbnail.png`
 - GitHub social preview: `artifacts/github-social.png`
@@ -34,7 +34,7 @@ Built with @eve for the Builder Challenge.
 
 Not another chatbot. An agent with a real job.
 
-Live demo: https://margin-patmosio.vercel.app
+Live demo: https://margin.patmos.io
 GitHub: https://github.com/israelmw/margin
 Demo video: [add YouTube URL after upload]
 
@@ -61,7 +61,7 @@ correction, pauses durably for approval, executes, and verifies.
 Built with eve: a Profit Supervisor, specialist subagents, typed tools,
 checkpointed durable execution, native approvals, schedules, and evals.
 
-Live demo: https://margin-patmosio.vercel.app
+Live demo: https://margin.patmos.io
 Source: https://github.com/israelmw/margin
 
 Margin is not endorsed by Vercel, Shopify, or any other provider. Demo data is
@@ -72,10 +72,13 @@ credentials.
 
 ### Delivered
 
-- Live Vercel deployment: https://margin-patmosio.vercel.app
+- Live Vercel deployment: https://margin.patmos.io
 - Public repository: https://github.com/israelmw/margin
 - Local project: `/Users/israelwegierski/Code/margin`
-- Demo video: `artifacts/margin-demo.mp4` (89s, 1920×1080, 30fps, H.264 + AAC)
+- Demo video: `artifacts/margin-demo.mp4` (94.5s, 1920×1080, 30fps, H.264 + AAC)
+  - Narration: ElevenLabs v4 (Rachel) via Vercel AI Gateway.
+  - Original cinematic B-roll: Google Veo 3.1 via Vercel AI Gateway.
+  - Product interactions are real Playwright recordings of the deployment.
 - Thumbnail: `artifacts/margin-thumbnail.png`
 
 ### Integrations

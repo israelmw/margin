@@ -35,7 +35,7 @@ export default async function ApprovalsPage() {
       <AutoRefresh intervalMs={5000} />
       <PageHeader
         title="Approval center"
-        description="Every financial mutation requires authorization for an exact, immutable payload. Approval expires and cannot be reused for different changes."
+        description="Margin found money you can recover. Review the exact changes. Nothing moves without you."
       />
 
       <div className="space-y-4">
@@ -45,7 +45,7 @@ export default async function ApprovalsPage() {
             <EmptyState
               icon={<CheckCheck className="h-8 w-8" />}
               title="No pending approvals"
-              description="When Margin finds a correctable profit leak, it will propose exact changes here and wait for your decision."
+              description="When Margin finds money leaking, it will bring the exact fix here and wait for your decision."
             />
           </Card>
         ) : (

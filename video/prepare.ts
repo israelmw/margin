@@ -2,7 +2,16 @@ import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
-const CLIPS = ["dashboard", "investigation", "approval", "execution", "schedule"];
+const CLIPS: Record<string, number> = {
+  product: 10,
+  inbox: 6,
+  investigation: 14,
+  decision: 8,
+  durable: 8,
+  execution: 7,
+  verified: 9,
+  schedule: 8,
+};
 const dir = path.resolve("video/public/clips");
 
 function duration(file: string): number {
@@ -19,7 +28,7 @@ function duration(file: string): number {
   );
 }
 
-for (const name of CLIPS) {
+for (const [name, tail] of Object.entries(CLIPS)) {
   const input = path.join(dir, `${name}.webm`);
   if (!existsSync(input)) {
     console.log(`skip ${name} (no recording)`);
@@ -27,7 +36,6 @@ for (const name of CLIPS) {
   }
   const output = path.join(dir, `${name}.mp4`);
   const total = duration(input);
-  const tail = name === "dashboard" ? 12 : name === "investigation" ? 17 : name === "execution" ? 17 : name === "approval" ? 12 : 10;
   const start = Math.max(0, total - tail);
   const loop = total < tail;
   const args = ["-y", "-v", "error"];

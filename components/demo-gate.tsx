@@ -33,10 +33,10 @@ export function DemoGate() {
           <span className="text-xl font-semibold text-lime">m</span>
         </div>
         <div className="space-y-2">
-          <h1 className="text-2xl font-semibold tracking-tight">Enter the Margin demo</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">See what your products really earn</h1>
           <p className="text-sm text-muted">
-            You will get an isolated workspace for Northstar Supply, a fictional international commerce
-            brand with 120 products, 40 days of orders and a live profitability investigation.
+            Northstar Supply looks profitable. One supplier invoice is about to change that. Enter an
+            isolated workspace and watch Margin find the leak.
           </p>
         </div>
         <Button size="lg" className="w-full" onClick={start} disabled={loading}>

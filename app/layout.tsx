@@ -7,7 +7,7 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-      process.env.NEXT_PUBLIC_APP_URL ?? "https://margin-patmosio.vercel.app",
+      process.env.NEXT_PUBLIC_APP_URL ?? "https://margin.patmos.io",
     ),
   title: {
     default: "margin — The autonomous profit engineer",
