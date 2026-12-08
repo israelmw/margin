@@ -9,3 +9,8 @@ node_modules
 dist
 .DS_Store
 *.tsbuildinfo
+artifacts/
+test-results/
+playwright-report/
+video/out/
+*.log

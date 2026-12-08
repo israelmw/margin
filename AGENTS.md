@@ -55,3 +55,63 @@ A setup may report `eve link` as a prerequisite; run it, then retry the continua
 ## Validate the change
 
 Run the validation the task requests. When it does not establish the behavior you changed, run the narrowest relevant check.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+# Margin project notes
+
+Margin is an autonomous commerce profitability product. The root agent is the
+Profit Supervisor. It delegates invoice work to `cost-intelligence`, margin
+analysis to `margin-guardian`, and pricing to `pricing-strategist`.
+
+## Non-negotiables
+
+- Financial arithmetic lives in `lib/finance` and is deterministic. Never ask the
+  model to calculate authoritative amounts.
+- Money is integer minor units. Use Decimal.js for rates and percentages.
+- Every tenant query must be scoped by `orgId`.
+- Mutation tools require a valid approval bound to the exact payload hash.
+  Never bypass `executeApprovedPlan`.
+- Demo writes must remain honest: the reference ERP and demo storefront persist
+  changes, but they never call Shopify.
+- Keep `PROGRESS.md`, `DECISIONS.md`, and `PLAN.md` current after milestones.
+
+## Useful commands
+
+```sh
+npm run dev          # Next.js + eve agent
+npm run typecheck
+npm test
+npm run db:migrate
+npm run demo:seed
+npx eve eval --url <eve-url>
+npx playwright test
+```
+
+## Layout
+
+- `agent/` — eve supervisor, subagents, tools, schedules
+- `app/` — Next.js App Router
+- `lib/finance/` — deterministic financial engine
+- `lib/commerce/` — adapters and provider registry
+- `lib/demo/` — deterministic synthetic seed
+- `lib/db/` — Drizzle schema and migrations
+- `evals/` — eve evaluations
+- `tests/` — unit, adapter and Playwright tests
+- `video/` — Remotion/Playwright demo production
