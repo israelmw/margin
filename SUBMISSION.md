@@ -7,6 +7,8 @@
 - Eve health: https://margin-patmosio.vercel.app/eve/v1/health
 - Demo video (local render): `artifacts/margin-demo.mp4`
 - Thumbnail: `artifacts/margin-thumbnail.png`
+- GitHub social preview: `artifacts/github-social.png`
+- Logo: `artifacts/margin-logo.svg`
 - Captions: `artifacts/margin-demo.srt`
 - Narration script: `artifacts/margin-narration.md`
 
