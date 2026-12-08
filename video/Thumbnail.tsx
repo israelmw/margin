@@ -44,11 +44,9 @@ export function Thumbnail() {
               marginTop: 18,
             }}
           >
-            You did everything right.
+            You sell it for $25.
             <br />
-            So why are you
-            <br />
-            losing <span style={{ color: C.lime }}>money?</span>
+            You keep <span style={{ color: C.lime }}>$1.</span>
           </div>
           <div style={{ color: C.muted, fontSize: 24, marginTop: 22, lineHeight: 1.45 }}>
             The $25 product that only makes $1.

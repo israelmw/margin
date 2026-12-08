@@ -10,6 +10,7 @@ import {
   Inbox,
   LayoutDashboard,
   LogOut,
+  MessageSquare,
   Search,
   Settings,
   ShieldAlert,
@@ -19,6 +20,7 @@ import { Badge } from "@/components/ui/badge";
 
 const NAV = [
   { href: "/overview", label: "Overview", icon: LayoutDashboard },
+  { href: "/chat", label: "Ask Margin", icon: MessageSquare },
   { href: "/profitability", label: "Profitability", icon: Search },
   { href: "/inbox", label: "Inbox", icon: Inbox },
   { href: "/findings", label: "Findings", icon: ShieldAlert },

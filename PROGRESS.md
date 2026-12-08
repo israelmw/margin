@@ -5,6 +5,9 @@ Updated: 2026-12-08
 ## Verified working
 
 - `npm run typecheck` passes.
+- Ask Margin chat: real eve session with streamed tool calls and Markdown answers.
+- Shopify connection: secure token validation and AES-256-GCM encrypted storage.
+  Adapter ready; no store connected in the public demo.
 - `npm test`: 37 tests pass (financial engine, Shopify, Odoo, CSV).
 - `npx eve eval --url ...`: golden-path 21/21 gates, financial-tools 7/7,
   ambiguous-matching 4/4.
@@ -33,8 +36,9 @@ Updated: 2026-12-08
 
 - Production: https://margin.patmos.io (public, verified).
 - GitHub: https://github.com/israelmw/margin (public).
-- Demo video: `artifacts/margin-demo.mp4` (94.5s, 1080p30, H.264 + AAC),
-  validated with ffprobe. Thumbnail, SRT and narration script generated.
+- Demo video: `artifacts/margin-demo.mp4` (31.8s performance cut, 1080p30,
+  H.264 + AAC), validated with ffprobe. Long-form emotional film preserved as
+  `artifacts/margin-story-94s.mp4`. Thumbnail, SRT and narration generated.
   - Story: a merchant does everything right and still loses money. Cinematic
     B-roll carries the emotion; real production UI proves the investigation,
     durable approval, execution and verification.

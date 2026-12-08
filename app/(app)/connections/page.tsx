@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "@/components/ui/misc";
 import { CsvImport } from "@/components/csv-import";
+import { ShopifyConnect } from "@/components/shopify-connect";
 import { formatDateTime } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -92,6 +93,12 @@ export default async function ConnectionsPage() {
           );
         })}
       </div>
+
+      <ShopifyConnect
+        connected={connections.some(
+          (connection) => connection.provider === "shopify" && connection.status === "connected",
+        )}
+      />
 
       <CsvImport />
 

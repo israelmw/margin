@@ -13,7 +13,7 @@ It is not an ERP replacement, a financial dashboard, or a chatbot. It is an
 autonomous agent with a real job.
 
 - **Live demo:** https://margin.patmos.io
-- **Demo video:** see `artifacts/margin-demo.mp4` and `SUBMISSION.md`
+- **Demo video:** `artifacts/margin-demo.mp4` (31.8s performance cut) and `SUBMISSION.md`
 - **Repository:** https://github.com/israelmw/margin
 
 ## The problem
@@ -71,6 +71,21 @@ flowchart LR
 
 See `ARCHITECTURE.md`, `DECISIONS.md`, `docs/FINANCIAL_ENGINE.md` and
 `docs/INTEGRATIONS.md`.
+
+## Ask Margin
+
+The **Ask Margin** screen is a real eve chat session with the same Profit
+Supervisor that runs autonomously. It streams tool calls, uses the deterministic
+financial engine, and never exposes hidden reasoning. Read-only questions stay
+read-only; financial mutations still require an exact approval.
+
+## Shopify connection
+
+The Shopify Admin GraphQL adapter is implemented for products, variants,
+inventory, orders, refunds, cost updates and price updates with
+read-after-write verification. The Connections screen validates a custom app
+token and stores it encrypted server-side. No store is connected in the public
+demo: Shopify is **adapter ready**, not a live integration.
 
 ## Eve primitives used
 

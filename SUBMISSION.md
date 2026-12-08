@@ -7,6 +7,8 @@
 - Eve health: https://margin.patmos.io/eve/v1/health
 - Demo video (local render): `artifacts/margin-demo.mp4`
 - Thumbnail: `artifacts/margin-thumbnail.png`
+- Ask Margin: real eve chat with streamed tool calls
+- Shopify: real Admin GraphQL adapter with encrypted token connection; adapter ready, no store connected
 - GitHub social preview: `artifacts/github-social.png`
 - Logo: `artifacts/margin-logo.svg`
 - Captions: `artifacts/margin-demo.srt`
@@ -75,11 +77,14 @@ credentials.
 - Live Vercel deployment: https://margin.patmos.io
 - Public repository: https://github.com/israelmw/margin
 - Local project: `/Users/israelwegierski/Code/margin`
-- Demo video: `artifacts/margin-demo.mp4` (94.5s, 1920×1080, 30fps, H.264 + AAC)
+- Demo video: `artifacts/margin-demo.mp4` (31.8s performance cut, 1920×1080, 30fps, H.264 + AAC)
+  - Long-form emotional cut: `artifacts/margin-story-94s.mp4`
   - Narration: ElevenLabs v4 (Rachel) via Vercel AI Gateway.
   - Original cinematic B-roll: Google Veo 3.1 via Vercel AI Gateway.
   - Product interactions are real Playwright recordings of the deployment.
 - Thumbnail: `artifacts/margin-thumbnail.png`
+- Ask Margin: real eve chat with streamed tool calls
+- Shopify: real Admin GraphQL adapter with encrypted token connection; adapter ready, no store connected
 
 ### Integrations
 

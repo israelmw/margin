@@ -4,13 +4,15 @@ import path from "node:path";
 
 const CLIPS: Record<string, number> = {
   product: 10,
+  chat: 5,
+  connections: 6,
   inbox: 6,
   investigation: 14,
-  decision: 8,
-  durable: 8,
-  execution: 7,
+  decision: 5,
+  durable: 4,
+  execution: 4,
   verified: 9,
-  schedule: 8,
+  schedule: 6,
 };
 const dir = path.resolve("video/public/clips");
 
@@ -62,4 +64,16 @@ for (const [name, tail] of Object.entries(CLIPS)) {
   );
   execFileSync("ffmpeg", args);
   console.log(`${name}: ${total.toFixed(1)}s -> ${tail}s`);
+}
+
+const chatSource = path.join(dir, "chat.webm");
+if (existsSync(chatSource)) {
+  execFileSync("ffmpeg", [
+    "-y", "-v", "error", "-sseof", "-4", "-i", chatSource,
+    "-t", "4",
+    "-vf", "scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=30",
+    "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-an",
+    path.join(dir, "chat-tools.mp4"),
+  ]);
+  console.log("chat-tools: last 4s");
 }

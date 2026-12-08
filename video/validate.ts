@@ -34,7 +34,7 @@ const checks = {
   width: video.width === 1920,
   height: video.height === 1080,
   fps: Math.abs(fps - 30) < 0.01,
-  duration: duration >= 75 && duration <= 105,
+  duration: duration >= 15 && duration <= 105,
   audio: Boolean(audio),
   thumbnail: existsSync(path.resolve("artifacts/margin-thumbnail.png")),
   captions: existsSync(path.resolve("artifacts/margin-demo.srt")),

@@ -473,7 +473,13 @@ export async function getAdapterForConnection(input: {
         return new DemoStorefrontAdapter({ orgId: input.orgId, connectionId: input.connectionId });
       }
       const { ShopifyAdapter } = await import("./shopify");
-      return new ShopifyAdapter({ orgId: input.orgId, connectionId: input.connectionId, config: connection.config });
+      const config = { ...connection.config };
+      if (typeof config.accessTokenEncrypted === "string") {
+        const { decryptSecret } = await import("../security/encryption");
+        config.accessToken = decryptSecret(config.accessTokenEncrypted);
+        delete config.accessTokenEncrypted;
+      }
+      return new ShopifyAdapter({ orgId: input.orgId, connectionId: input.connectionId, config });
     }
     case "odoo": {
       const { OdooAdapter } = await import("./odoo");

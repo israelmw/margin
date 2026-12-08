@@ -64,7 +64,7 @@ async function main() {
       "-i",
       raw,
       "-af",
-      "loudnorm=I=-16:TP=-1.5:LRA=11",
+      "atempo=1.12,loudnorm=I=-16:TP=-1.5:LRA=11",
       "-ar",
       "48000",
       "-codec:a",
@@ -74,7 +74,7 @@ async function main() {
       mp3,
     ]);
     const audioSeconds = durationSeconds(mp3);
-    const seconds = Math.max(scene.minSeconds, audioSeconds + 0.6);
+    const seconds = Math.max(scene.minSeconds, audioSeconds + 0.15);
     const durationInFrames = Math.ceil(seconds * FPS);
     timing.scenes.push({
       id: scene.id,
