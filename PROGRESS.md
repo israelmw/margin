@@ -29,8 +29,15 @@ Updated: 2026-12-08
 | CSV / Excel | Live |
 | WooCommerce, Sarah, others | Planned |
 
-## Remaining
+## Deployment and submission
 
-- Production Vercel deployment and live verification.
-- Demo video render and submission assets.
-- Public GitHub repository publication.
+- Production: https://margin-patmosio.vercel.app (public, verified).
+- GitHub: https://github.com/israelmw/margin (public).
+- Demo video: `artifacts/margin-demo.mp4` (89s, 1080p30, H.264 + AAC),
+  validated with ffprobe. Thumbnail, SRT and narration script generated.
+- `SUBMISSION.md` contains the launch post, YouTube metadata and final report.
+
+## Remaining manual actions
+
+- Upload the video to YouTube and publish the X launch post.
+- Submit at https://eve.dev/challenge.

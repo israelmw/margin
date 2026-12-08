@@ -13,4 +13,6 @@ artifacts/
 test-results/
 playwright-report/
 video/out/
+video/public/
+video/timing.json
 *.log

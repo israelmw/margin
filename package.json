@@ -21,11 +21,17 @@
     "db:seed": "tsx scripts/seed-demo.ts",
     "demo:seed": "tsx scripts/seed-demo.ts",
     "demo:record": "tsx video/record.ts",
+    "video:narration": "tsx video/narration.ts",
+    "video:prepare": "tsx video/prepare.ts",
     "video:render": "tsx video/render.ts",
-    "video:validate": "tsx video/validate.ts"
+    "video:validate": "tsx video/validate.ts",
+    "video:all": "npm run video:narration && npm run demo:record && npm run video:prepare && npm run video:render && npm run video:validate"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.3",
+    "@remotion/bundler": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
     "@vercel/blob": "^2.9.0",
     "@vercel/connect": "2.9.2",
     "ai": "^7.0.172",
@@ -42,6 +48,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "recharts": "^3.11.3",
+    "remotion": "^4.0.549",
     "tailwind-merge": "^3.7.3",
     "unpdf": "^3.0.0",
     "xlsx": "^0.18.5",
