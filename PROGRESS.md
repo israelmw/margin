@@ -36,9 +36,10 @@ Updated: 2026-12-08
 
 - Production: https://margin.patmos.io (public, verified).
 - GitHub: https://github.com/israelmw/margin (public).
-- Demo video: `artifacts/margin-demo.mp4` (31.8s performance cut, 1080p30,
-  H.264 + AAC), validated with ffprobe. Long-form emotional film preserved as
-  `artifacts/margin-story-94s.mp4`. Thumbnail, SRT and narration generated.
+- Demo film: `artifacts/margin-demo.mp4` (72s cinematic fictional story,
+  1080p30, H.264 + AAC), validated with ffprobe. Six Veo 3.1 animated shots
+  and two keyframe motion shots, with ElevenLabs v4 narration. Alternate cuts:
+  `artifacts/margin-performance-31s.mp4` and `artifacts/margin-story-94s.mp4`.
   - Story: a merchant does everything right and still loses money. Cinematic
     B-roll carries the emotion; real production UI proves the investigation,
     durable approval, execution and verification.

@@ -55,10 +55,15 @@ real landed costs, detects margin erosion, proposes corrective actions, waits fo
 human approval, executes approved changes, verifies them against the connected
 systems, and schedules a follow-up review.
 
-The demonstration follows a $25 product that appears to have a 60% gross margin.
-After freight, duties, payment fees, shipping and advertising, it contributes
-just $1 — a 4% contribution margin. Margin investigates, proposes an exact
-correction, pauses durably for approval, executes, and verifies.
+The demo film follows Rodri, a fictional clothing maker who knows every supplier
+invoice but not the costs that arrive after the sale. Margin finds those hidden
+costs, shows the exact fix, and helps him protect his margin.
+
+The product's interactive scenario follows a $25 bottle that appears to have a
+60% gross margin. After freight, duties, payment fees, shipping and advertising,
+it contributes just $1 — a 4% contribution margin. Margin investigates,
+proposes an exact correction, pauses durably for approval, executes, and
+verifies.
 
 Built with eve: a Profit Supervisor, specialist subagents, typed tools,
 checkpointed durable execution, native approvals, schedules, and evals.
@@ -77,8 +82,10 @@ credentials.
 - Live Vercel deployment: https://margin.patmos.io
 - Public repository: https://github.com/israelmw/margin
 - Local project: `/Users/israelwegierski/Code/margin`
-- Demo video: `artifacts/margin-demo.mp4` (31.8s performance cut, 1920×1080, 30fps, H.264 + AAC)
-  - Long-form emotional cut: `artifacts/margin-story-94s.mp4`
+- Demo film: `artifacts/margin-demo.mp4` (72s cinematic fictional story, 1920×1080, 30fps, H.264 + AAC)
+  - Six Veo 3.1 animated shots, two keyframe motion shots, ElevenLabs v4 narration
+  - Alternate performance cut: `artifacts/margin-performance-31s.mp4`
+  - Earlier long cut: `artifacts/margin-story-94s.mp4`
   - Narration: ElevenLabs v4 (Rachel) via Vercel AI Gateway.
   - Original cinematic B-roll: Google Veo 3.1 via Vercel AI Gateway.
   - Product interactions are real Playwright recordings of the deployment.

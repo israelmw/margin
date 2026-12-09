@@ -1,0 +1,86 @@
+{
+  "fps": 30,
+  "scenes": [
+    {
+      "id": "workshop",
+      "title": "The invoices",
+      "text": "Rodri knows what his shirts cost. Fabric. Buttons. Thread. He has every invoice.",
+      "clip": "01-workshop",
+      "audio": "film-audio/scene-1.mp3",
+      "audioSeconds": 6.912,
+      "durationInFrames": 240
+    },
+    {
+      "id": "notebook",
+      "title": "The math",
+      "text": "He sells them for sixty dollars. On paper, he keeps forty-two.",
+      "clip": "02-notebook",
+      "audio": "film-audio/scene-2.mp3",
+      "audioSeconds": 4.752,
+      "durationInFrames": 210
+    },
+    {
+      "id": "packing",
+      "title": "The work",
+      "text": "So he packs every order himself. Because he thinks the hard part is done.",
+      "clip": "03-packing",
+      "audio": "film-audio/scene-3.mp3",
+      "audioSeconds": 5.232,
+      "durationInFrames": 210
+    },
+    {
+      "id": "hidden-costs",
+      "title": "What the invoice misses",
+      "text": "But the invoice does not pay the shipping. Or the packaging. Or the returns. Or the fees.",
+      "clip": "04-hidden-costs",
+      "audio": "film-audio/scene-4.mp3",
+      "audioSeconds": 6.192,
+      "durationInFrames": 240
+    },
+    {
+      "id": "night",
+      "title": "The missing money",
+      "text": "At the end of the month, the money does not add up. And he cannot see where it went.",
+      "clip": "05-night",
+      "audio": "film-audio/scene-5.mp3",
+      "audioSeconds": 5.232,
+      "durationInFrames": 240
+    },
+    {
+      "id": "clarity",
+      "title": "The investigation",
+      "text": "Margin reads every invoice, every order, every return. It finds the costs that never made it into the price.",
+      "clip": "06-clarity",
+      "audio": "film-audio/scene-6.mp3",
+      "audioSeconds": 7.704,
+      "durationInFrames": 300
+    },
+    {
+      "id": "approval",
+      "title": "The fix",
+      "text": "It shows the exact fix. Rodri approves. Margin updates the systems and checks the result.",
+      "clip": "07-approval",
+      "audio": "film-audio/scene-7.mp3",
+      "audioSeconds": 6.744,
+      "durationInFrames": 270
+    },
+    {
+      "id": "morning",
+      "title": "The relief",
+      "text": "Now he knows what his work is really worth. And his prices finally protect it.",
+      "clip": "08-morning",
+      "audio": "film-audio/scene-8.mp3",
+      "audioSeconds": 5.232,
+      "durationInFrames": 240
+    },
+    {
+      "id": "end",
+      "title": "Margin",
+      "text": "Margin. The autonomous profit engineer. Know what every product really costs.",
+      "audio": "film-audio/scene-9.mp3",
+      "audioSeconds": 6.12,
+      "durationInFrames": 210
+    }
+  ],
+  "totalFrames": 2160
+}

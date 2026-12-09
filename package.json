@@ -25,7 +25,11 @@
     "video:prepare": "tsx video/prepare.ts",
     "video:render": "tsx video/render.ts",
     "video:validate": "tsx video/validate.ts",
-    "video:all": "npm run video:narration && npm run demo:record && npm run video:prepare && npm run video:render && npm run video:validate"
+    "video:all": "npm run video:narration && npm run demo:record && npm run video:prepare && npm run video:render && npm run video:validate",
+    "film:keyframes": "tsx video/film/keyframes.ts",
+    "film:animate": "tsx video/film/animate.ts",
+    "film:narration": "tsx video/film/narration.ts",
+    "film:render": "tsx video/film/render.ts"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.3",

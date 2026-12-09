@@ -13,7 +13,8 @@ It is not an ERP replacement, a financial dashboard, or a chatbot. It is an
 autonomous agent with a real job.
 
 - **Live demo:** https://margin.patmos.io
-- **Demo video:** `artifacts/margin-demo.mp4` (31.8s performance cut) and `SUBMISSION.md`
+- **Demo film:** `artifacts/margin-demo.mp4` (72s cinematic story) and `SUBMISSION.md`
+- **Alternate cuts:** `artifacts/margin-performance-31s.mp4` and `artifacts/margin-story-94s.mp4`
 - **Repository:** https://github.com/israelmw/margin
 
 ## The problem
