@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const NAV = [
   { href: "/overview", label: "Overview", icon: LayoutDashboard },
@@ -74,8 +75,8 @@ export function AppShell({
                 className={cn(
                   "flex items-center gap-2.5 rounded-[var(--radius-sm)] px-3 py-2 text-sm transition-colors",
                   active
-                    ? "bg-white/7 text-text"
-                    : "text-muted hover:bg-white/4 hover:text-text",
+                    ? "bg-active text-text"
+                    : "text-muted hover:bg-hover hover:text-text",
                 )}
               >
                 <item.icon className={cn("h-4 w-4", active ? "text-lime" : "text-faint")} />
@@ -86,7 +87,7 @@ export function AppShell({
         </nav>
         <div className="border-t border-line p-3">
           <div className="flex items-center gap-2 rounded-[var(--radius-sm)] px-2 py-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white/8 text-xs font-medium">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-active text-xs font-medium">
               {userName.slice(0, 1)}
             </div>
             <div className="min-w-0 flex-1">
@@ -114,6 +115,7 @@ export function AppShell({
             {isDemo ? <Badge variant="outline">isolated demo workspace</Badge> : null}
           </div>
           <div className="ml-auto flex items-center gap-2">
+            <ThemeToggle />
             <Badge variant="lime" className="hidden sm:inline-flex">
               <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-lime" />
               agents active

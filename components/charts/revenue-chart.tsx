@@ -27,20 +27,20 @@ export function RevenueChart({
         <AreaChart data={formatted} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="revenueFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#b7f36b" stopOpacity={0.22} />
-              <stop offset="100%" stopColor="#b7f36b" stopOpacity={0} />
+              <stop offset="0%" stopColor="var(--text)" stopOpacity={0.22} />
+              <stop offset="100%" stopColor="var(--text)" stopOpacity={0} />
             </linearGradient>
           </defs>
-          <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+          <CartesianGrid stroke="var(--line)" vertical={false} />
           <XAxis
             dataKey="day"
-            tick={{ fill: "#6b7064", fontSize: 10 }}
+            tick={{ fill: "var(--faint)", fontSize: 10 }}
             tickLine={false}
             axisLine={false}
             minTickGap={28}
           />
           <YAxis
-            tick={{ fill: "#6b7064", fontSize: 10 }}
+            tick={{ fill: "var(--faint)", fontSize: 10 }}
             tickLine={false}
             axisLine={false}
             width={56}
@@ -48,22 +48,23 @@ export function RevenueChart({
           />
           <Tooltip
             contentStyle={{
-              background: "#171915",
-              border: "1px solid rgba(255,255,255,0.12)",
+              background: "var(--ink-2)",
+              border: "1px solid var(--line-strong)",
               borderRadius: 8,
               fontSize: 12,
             }}
-            labelStyle={{ color: "#9ba192" }}
+            labelStyle={{ color: "var(--muted)" }}
             formatter={(value, name) => [formatMoney(Math.round(Number(value) * 100)), name === "revenue" ? "Revenue" : "Gross profit"]}
           />
           <Area
+            isAnimationActive={false}
             type="monotone"
             dataKey="revenue"
-            stroke="#b7f36b"
+            stroke="var(--text)"
             strokeWidth={1.5}
             fill="url(#revenueFill)"
           />
-          <Area type="monotone" dataKey="gross" stroke="#7dd3fc" strokeWidth={1.5} fill="transparent" />
+          <Area isAnimationActive={false} type="monotone" dataKey="gross" stroke="var(--muted)" strokeWidth={1.5} fill="transparent" />
         </AreaChart>
       </ResponsiveContainer>
     </div>

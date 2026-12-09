@@ -13,8 +13,8 @@ It is not an ERP replacement, a financial dashboard, or a chatbot. It is an
 autonomous agent with a real job.
 
 - **Live demo:** https://margin.patmos.io
-- **Demo film:** `artifacts/margin-demo.mp4` (72s cinematic story) and `SUBMISSION.md`
-- **Alternate cuts:** `artifacts/margin-performance-31s.mp4` and `artifacts/margin-story-94s.mp4`
+- **Demo film:** `artifacts/margin-demo.mp4` (55s, no burned-in captions; subtitles in `artifacts/margin-demo.srt`)
+- **Alternate cuts:** `artifacts/margin-performance-31s.mp4`, `artifacts/margin-film-72s.mp4` and `artifacts/margin-story-94s.mp4`
 - **Repository:** https://github.com/israelmw/margin
 
 ## The problem
@@ -72,6 +72,19 @@ flowchart LR
 
 See `ARCHITECTURE.md`, `DECISIONS.md`, `docs/FINANCIAL_ENGINE.md` and
 `docs/INTEGRATIONS.md`.
+
+## Approvals resume on the server
+
+Approving a proposal answers the durable eve interaction from the API route, so
+the workflow continues even if the approving tab closes. The browser only
+records the decision; it is never the thing keeping the workflow alive.
+
+## Agent cost
+
+The agent model is configurable with `MARGIN_AGENT_MODEL` and
+`MARGIN_SUBAGENT_MODEL`. The default is a small, fast model that passed all 32
+evaluation gates at roughly one tenth of the previous model cost. Financial
+arithmetic stays deterministic in `lib/finance`.
 
 ## Ask Margin
 

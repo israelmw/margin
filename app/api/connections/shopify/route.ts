@@ -8,6 +8,7 @@ import { requireSession } from "@/lib/auth/server";
 import { ShopifyAdapter, REQUIRED_SCOPES } from "@/lib/commerce/shopify";
 import { encryptSecret } from "@/lib/security/encryption";
 import { recordAudit } from "@/agent/lib/context";
+import { revalidateOrg } from "@/lib/cache";
 
 const bodySchema = z.object({
   shopDomain: z
@@ -91,6 +92,8 @@ export async function POST(request: Request) {
     entityId: connection.id,
     data: { shopDomain, scopes: REQUIRED_SCOPES },
   });
+
+  revalidateOrg(session.orgId);
 
   return NextResponse.json({
     ok: true,

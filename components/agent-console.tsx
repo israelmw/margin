@@ -40,13 +40,15 @@ export function AgentConsole({ sessionId, onActivity }: AgentConsoleProps) {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ decision }),
       });
+      const body = await response.json().catch(() => ({}));
       if (!response.ok && response.status !== 409) {
-        const body = await response.json().catch(() => ({}));
         throw new Error(body.error ?? "Decision failed");
       }
-      const option = optionFor(options, decision);
-      if (!option) throw new Error("No approval option available");
-      await agent.respond([{ interactionId, optionId: option.id }]);
+      if (!body.resumed) {
+        // The server could not reach the interaction yet; answer from this tab as a fallback.
+        const option = optionFor(options, decision);
+        if (option) await agent.respond([{ interactionId, optionId: option.id }]);
+      }
       onActivity?.();
     } catch (error) {
       alert(error instanceof Error ? error.message : "Decision failed");
@@ -86,7 +88,7 @@ export function AgentConsole({ sessionId, onActivity }: AgentConsoleProps) {
           if (part.type === "text") {
             if (role === "user") {
               return (
-                <div key={index} className="ml-auto max-w-[85%] rounded-md bg-white/6 px-3 py-2 text-xs text-muted">
+                <div key={index} className="ml-auto max-w-[85%] rounded-md bg-hover px-3 py-2 text-xs text-muted">
                   {part.text}
                 </div>
               );

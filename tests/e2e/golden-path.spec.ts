@@ -23,7 +23,13 @@ test("demo golden path: invoice → durable approval → execution → verificat
   await page.reload();
   await expect(page.getByText("Human approval required")).toBeVisible({ timeout: 60000 });
 
-  await page.getByRole("button", { name: /Approve exact actions/i }).click();
+  await Promise.all([
+    page.waitForResponse(
+      (response) => response.url().includes("/decide") && response.status() === 200,
+      { timeout: 60000 },
+    ),
+    page.getByRole("button", { name: /Approve exact actions/i }).click(),
+  ]);
 
   // The agent resumes, executes both adapter mutations and verifies them.
   await page.goto("/profitability");

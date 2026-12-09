@@ -6,6 +6,7 @@ import { requireSession } from "@/lib/auth/server";
 import { canWrite } from "@/lib/auth/core";
 import { importProductRows, parseCsv, type CsvColumnMapping } from "@/lib/commerce/csv";
 import { recordAudit } from "@/agent/lib/context";
+import { revalidateOrg } from "@/lib/cache";
 
 export const maxDuration = 60;
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -107,5 +108,6 @@ export async function POST(request: Request) {
     data: { filename: file.name, imported: result.imported, skipped: result.skipped },
   });
 
+  revalidateOrg(session.orgId);
   return NextResponse.json({ importId: record.id, ...result, totalRows: objects.length });
 }

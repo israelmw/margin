@@ -5,7 +5,12 @@ import { getOverview } from "@/lib/margin/queries";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader, Stat } from "@/components/ui/misc";
-import { RevenueChart } from "@/components/charts/revenue-chart";
+import nextDynamic from "next/dynamic";
+
+const RevenueChart = nextDynamic(
+  () => import("@/components/charts/revenue-chart").then((mod) => mod.RevenueChart),
+  { loading: () => <div className="h-64 animate-pulse rounded bg-hover" /> },
+);
 import { formatBps, formatDateTime, formatMoney, severityColor } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -75,7 +80,7 @@ export default async function OverviewPage() {
                 <span className="h-2 w-2 rounded-full bg-lime" /> Revenue
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-info" /> Gross profit
+                <span className="h-2 w-2 rounded-full bg-muted" /> Gross profit
               </span>
             </div>
           </CardHeader>
@@ -126,7 +131,7 @@ export default async function OverviewPage() {
               <Link
                 key={finding.id}
                 href="/findings"
-                className="flex items-start gap-3 rounded-md border border-line bg-ink-3/50 p-3 transition-colors hover:bg-white/[0.03]"
+                className="flex items-start gap-3 rounded-md border border-line bg-ink-3/50 p-3 transition-colors hover:bg-hover"
               >
                 <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-faint" />
                 <div className="min-w-0 flex-1">
@@ -178,7 +183,7 @@ export default async function OverviewPage() {
             </div>
             <Link
               href="/inbox"
-              className="flex items-center justify-between rounded-md border border-lime/25 bg-lime/5 px-4 py-3 text-xs text-lime transition-colors hover:bg-lime/10"
+              className="flex items-center justify-between rounded-md border border-transparent bg-accent px-4 py-3 text-xs text-ink transition-colors hover:bg-accent-hover"
             >
               <span>Process the new supplier invoice</span>
               <ArrowRight className="h-3.5 w-3.5" />

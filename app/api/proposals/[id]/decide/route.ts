@@ -5,6 +5,10 @@ import { actionProposals, approvals } from "@/lib/db/schema";
 import { canApprove } from "@/lib/auth/core";
 import { requireSession } from "@/lib/auth/server";
 import { recordAudit } from "@/agent/lib/context";
+import { revalidateOrg } from "@/lib/cache";
+import { resumeApproval } from "@/lib/agent/resume";
+
+export const maxDuration = 60;
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const session = await requireSession();
@@ -60,11 +64,27 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
     data: { payloadHash: proposal.payloadHash, reason: body.reason },
   });
 
+  revalidateOrg(session.orgId);
+
+  // Resume the durable workflow from the server, so the approval does not depend
+  // on the approving tab staying open.
+  const resumed = proposal.sessionId
+    ? await resumeApproval({
+        origin: new URL(request.url).origin,
+        cookie: request.headers.get("cookie") ?? "",
+        sessionId: proposal.sessionId,
+        proposalId: proposal.id,
+        decision,
+      })
+    : { resumed: false, reason: "Proposal has no durable session" };
+
   return NextResponse.json({
     ok: true,
     proposalId: proposal.id,
     status: decision,
     sessionId: proposal.sessionId,
     payloadHash: proposal.payloadHash,
+    resumed: resumed.resumed,
+    resumeReason: resumed.reason,
   });
 }

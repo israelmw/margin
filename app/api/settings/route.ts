@@ -6,6 +6,7 @@ import { financialPolicies } from "@/lib/db/schema";
 import { canWrite } from "@/lib/auth/core";
 import { requireSession } from "@/lib/auth/server";
 import { recordAudit } from "@/agent/lib/context";
+import { revalidateOrg } from "@/lib/cache";
 
 const schema = z.object({
   targetContributionMarginBps: z.number().int().min(0).max(9000),
@@ -35,5 +36,6 @@ export async function POST(request: Request) {
     entityType: "financial_policy",
     data: parsed.data,
   });
+  revalidateOrg(session.orgId);
   return NextResponse.json({ ok: true });
 }

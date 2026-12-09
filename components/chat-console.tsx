@@ -76,7 +76,7 @@ export function ChatConsole() {
                 <button
                   key={suggestion}
                   onClick={() => send(suggestion)}
-                  className="rounded-md border border-line bg-white/4 px-3 py-2 text-xs text-muted transition-colors hover:border-lime/40 hover:text-text"
+                  className="rounded-md border border-line bg-hover px-3 py-2 text-xs text-muted transition-colors hover:border-lime/40 hover:text-text"
                 >
                   {suggestion}
                 </button>
@@ -93,7 +93,7 @@ export function ChatConsole() {
                 className={cn(
                   "max-w-[82%] rounded-lg px-4 py-3 text-sm leading-relaxed",
                   role === "user"
-                    ? "ml-auto bg-white/8 text-text"
+                    ? "ml-auto bg-active text-text"
                     : "border border-line bg-ink-3/60 text-text",
                 )}
               >

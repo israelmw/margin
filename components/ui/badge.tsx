@@ -9,7 +9,7 @@ export function Badge({
   variant?: "default" | "outline" | "lime" | "danger" | "warn" | "info";
 }) {
   const variants = {
-    default: "bg-white/8 text-muted border-line",
+    default: "bg-active text-muted border-line",
     outline: "bg-transparent text-muted border-line-strong",
     lime: "bg-lime/10 text-lime border-lime/25",
     danger: "bg-danger/10 text-danger border-danger/25",

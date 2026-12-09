@@ -103,7 +103,7 @@ export function ProfitabilityTable({ rows }: { rows: ProfitabilityRow[] }) {
             {filtered.map((row) => (
               <TableRow key={row.variantId}>
                 <TableCell>
-                  <Link href={`/products/${row.variantId}`} className="group block">
+                  <Link href={`/products/${row.variantId}`} prefetch={false} className="group block">
                     <p className="max-w-[220px] truncate text-xs font-medium group-hover:text-lime">
                       {row.title}
                     </p>

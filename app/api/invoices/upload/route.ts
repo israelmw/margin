@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { invoices } from "@/lib/db/schema";
 import { requireSession } from "@/lib/auth/server";
 import { recordAudit } from "@/agent/lib/context";
+import { revalidateOrg } from "@/lib/cache";
 
 export const maxDuration = 60;
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -103,5 +104,6 @@ export async function POST(request: Request) {
     data: { filename: file.name, size: file.size, type: file.type, stored: Boolean(fileUrl) },
   });
 
+  revalidateOrg(session.orgId);
   return NextResponse.json({ invoiceId: invoice.id, number, extraction });
 }

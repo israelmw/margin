@@ -82,10 +82,10 @@ credentials.
 - Live Vercel deployment: https://margin.patmos.io
 - Public repository: https://github.com/israelmw/margin
 - Local project: `/Users/israelwegierski/Code/margin`
-- Demo film: `artifacts/margin-demo.mp4` (72s cinematic fictional story, 1920×1080, 30fps, H.264 + AAC)
-  - Six Veo 3.1 animated shots, two keyframe motion shots, ElevenLabs v4 narration
-  - Alternate performance cut: `artifacts/margin-performance-31s.mp4`
-  - Earlier long cut: `artifacts/margin-story-94s.mp4`
+- Demo film: `artifacts/margin-demo.mp4` (55s, 1920×1080, 30fps, H.264 + AAC)
+  - Only the two artifact-free generated shots; the rest is original motion typography and real UI
+  - Captions are not burned in; `artifacts/margin-demo.srt` ships separately
+  - Alternates: `artifacts/margin-film-72s.mp4`, `artifacts/margin-performance-31s.mp4`, `artifacts/margin-story-94s.mp4`
   - Narration: ElevenLabs v4 (Rachel) via Vercel AI Gateway.
   - Original cinematic B-roll: Google Veo 3.1 via Vercel AI Gateway.
   - Product interactions are real Playwright recordings of the deployment.

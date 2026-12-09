@@ -5,6 +5,11 @@ Updated: 2026-12-08
 ## Verified working
 
 - `npm run typecheck` passes.
+- Playwright E2E: 2/2, including approval resumed by the server after the tab is
+  closed, execution and read-after-write verification.
+- Production flow verified end to end at https://margin.patmos.io: investigation,
+  approval (`resumed: true`), executed, verified, follow-up scheduled.
+- Agent evals: 3/3 with 32 gates on the smaller default model.
 - Ask Margin chat: real eve session with streamed tool calls and Markdown answers.
 - Shopify connection: secure token validation and AES-256-GCM encrypted storage.
   Adapter ready; no store connected in the public demo.
@@ -36,9 +41,11 @@ Updated: 2026-12-08
 
 - Production: https://margin.patmos.io (public, verified).
 - GitHub: https://github.com/israelmw/margin (public).
-- Demo film: `artifacts/margin-demo.mp4` (72s cinematic fictional story,
-  1080p30, H.264 + AAC), validated with ffprobe. Six Veo 3.1 animated shots
-  and two keyframe motion shots, with ElevenLabs v4 narration. Alternate cuts:
+- Demo film: `artifacts/margin-demo.mp4` (55s, 1080p30, H.264 + AAC). Only the
+  two generated shots without artifacts are used; the rest is original motion
+  typography and real screenshots of the light, Vercel-style UI. No burned-in
+  caption bar; subtitles ship separately in `artifacts/margin-demo.srt`.
+  Earlier cuts are kept as `artifacts/margin-film-72s.mp4`,
   `artifacts/margin-performance-31s.mp4` and `artifacts/margin-story-94s.mp4`.
   - Story: a merchant does everything right and still loses money. Cinematic
     B-roll carries the emotion; real production UI proves the investigation,

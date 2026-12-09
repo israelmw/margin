@@ -40,14 +40,32 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0c0a",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
 
+const themeScript = `
+try {
+  var stored = localStorage.getItem("margin-theme");
+  if (stored === "dark" || stored === "light") {
+    document.documentElement.dataset.theme = stored;
+  } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    document.documentElement.dataset.theme = "dark";
+  }
+} catch (e) {}
+`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+    <html
+      lang="en"
+      className={`${geist.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-screen bg-ink font-sans text-text antialiased">{children}</body>
     </html>
   );

@@ -73,9 +73,17 @@ export function ApprovalActions({
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ decision }),
       });
+      const body = await response.json().catch(() => ({}));
       if (!response.ok && response.status !== 409) {
-        const body = await response.json().catch(() => ({}));
         throw new Error(body.error ?? "Decision failed");
+      }
+      if (body.resumed) {
+        setMessage(
+          decision === "approve"
+            ? "Approved. The durable workflow resumed on the server."
+            : "Rejected. The durable workflow will stop.",
+        );
+        return;
       }
       if (!pending) {
         setQueuedDecision(decision);
